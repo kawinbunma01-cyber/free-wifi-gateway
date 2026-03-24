@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Public Wi-Fi</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e9ecef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      /* ทำให้เมาส์เป็นรูปนิ้วชี้ทั้งหน้าจอ หลอกให้เหยื่อกด */
+      cursor: pointer;
+    }
+    .wifi-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 350px;
+      width: 90%;
+    }
+    .wifi-icon {
+      width: 70px;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+    h1 {
+      color: #333;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    .connect-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 14px 0;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    .connect-btn:hover {
+      background-color: #0056b3;
+    }
+    .terms {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #999;
+      line-height: 1.4;
+    }
+    .spinner {
+      border: 4px solid rgba(0,0,0,0.1);
+      border-left-color: #007bff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body onclick="startTroll()">
+
+  <div class="wifi-card" id="main-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/93/93158.png" class="wifi-icon" alt="WiFi Icon">
+    
+    <h1>Free Public Wi-Fi</h1>
+    <p>บริการอินเทอร์เน็ตไร้สายความเร็วสูง<br>กรุณากดปุ่มเพื่อเริ่มใช้งาน</p>
+    
+    <button class="connect-btn">เชื่อมต่ออินเทอร์เน็ต (Connect)</button>
+    
+    <div class="terms">
+      การดำเนินการต่อหมายความว่าคุณยอมรับ<br>เงื่อนไขและข้อตกลงการใช้งานของเรา
+    </div>
+  </div>
+
+  <audio id="secret-audio" loop>
+    <source src="https://www.dropbox.com/scl/fi/4puak8lg348v6dic6f9i1/ssstik.io_1774353468681.mp3?rlkey=xglj5okqrmtadmq1qpucxjywh&st=ylbwo1ic&raw=1" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let isClicked = false;
+
+    function startTroll() {
+      if (isClicked) return;
+      isClicked = true;
+
+      // 1. เล่นเพลงด้วยความดังสูงสุด
+      var audio = document.getElementById("secret-audio");
+      audio.volume = 1.0; 
+      audio.play();
+
+      // 2. เปลี่ยนหน้าจอเป็นสถานะกำลังเชื่อมต่อ (เนียนๆ ไม่ให้รู้ตัวว่าโดนแกล้ง)
+      var box = document.getElementById("main-box");
+      box.innerHTML = `
+        <div class="spinner"></div>
+        <h1 style="color: #007bff; font-size: 20px;">กำลังเชื่อมต่อ...</h1>
+        <p style="color: #666; font-size: 14px; margin-top: 10px;">กรุณารอสักครู่ ระบบกำลังจัดสรรหมายเลข IP<br>ให้กับอุปกรณ์ของคุณ</p>
+      `;
+      
+      // 3. ปล่อยให้โหลดไป 4 วินาที แล้วขึ้นว่าเชื่อมต่อสำเร็จ
+      setTimeout(() => {
+        box.innerHTML = `
+          <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" width="60" style="margin-bottom: 15px; opacity: 0.8;">
+          <h1 style="color: #28a745; font-size: 20px;">เชื่อมต่อสำเร็จ</h1>
+          <p style="color: #666; font-size: 14px; margin-top: 10px;">คุณสามารถใช้งานอินเทอร์เน็ตได้แล้ว</p>
+        `;
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
